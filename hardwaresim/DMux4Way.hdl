@@ -1,0 +1,36 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/DMux4Way.hdl
+/**
+ * 4-way demultiplexor:
+ * [a, b, c, d] = [in, 0, 0, 0] if sel = 00
+ *                [0, in, 0, 0] if sel = 01
+ *                [0, 0, in, 0] if sel = 10
+ *                [0, 0, 0, in] if sel = 11
+ */
+CHIP DMux4Way {
+    IN in, sel[2];
+    OUT a, b, c, d;
+
+    PARTS:
+// Вспомогательные сигналы для битов sel
+        Not(in=sel[0], out=notSel0);
+        Not(in=sel[1], out=notSel1);
+
+        // Выход a: активен, когда sel = 00
+        And(a=in, b=notSel0, out=and1);
+        And(a=and1, b=notSel1, out=a);
+
+        // Выход b: активен, когда sel = 01
+        And(a=in, b=sel[0], out=and2);
+        And(a=and2, b=notSel1, out=b);
+
+        // Выход c: активен, когда sel = 10
+        And(a=in, b=notSel0, out=and3);
+        And(a=and3, b=sel[1], out=c);
+
+        // Выход d: активен, когда sel = 11
+        And(a=in, b=sel[0], out=and4);
+        And(a=and4, b=sel[1], out=d);
+}
